@@ -174,7 +174,7 @@ class BuildService:
             self.package_service.revert_option(option, "download")
 
         if option.versions[option.current_version].completed:
-            Post.gui(f"[{package.display}] {option.current_version} SKIPPED")
+            Post.gui(f"[{package.display}] version: {option.current_version} ... SKIPPED")
             result = Reason.COMPLETED
         else:
             session = self.create_session(package, option)

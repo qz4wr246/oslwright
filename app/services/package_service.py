@@ -33,7 +33,7 @@ class PackageService:
         package_files = self.platform_service.get_package_files()
         Post.info(f"Package loading {len(package_files)} packages.")
         for path in package_files:
-            Post.info(f"[{path.parent.name}]")
+            # Post.info(f"[{path.parent.name}]")
             package = self.load_package_file(path)
             if package:
                 self.packages.append(package)
@@ -69,11 +69,11 @@ class PackageService:
                 )
 
         except json.Json5DecoderException as e:
-            Post.gui(f"Syntax error in package file {path}:{e.message}")
+            Post.gui(f"[{path.parent.name}] Syntax error in package file {path}:{e.message}")
             return None
 
         except Exception as e:
-            Post.gui(f"Error loading package file {path}: {e}")
+            Post.gui(f"[{path.parent.name}] Error loading package file {path}: {e}")
             return None
 
         return None
