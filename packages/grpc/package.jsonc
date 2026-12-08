@@ -281,9 +281,7 @@
             {
               "when": "{{'Release' in $build_type}}",
               "template": "${assets_rootdir}\\deactivate.bat.j2",
-              "defines": [
-                "DEPENDENT_DLL_PATHS=\"{{$dependent_dlls_release.replace($dist_rootdir +'\\\\','')}}\""
-              ],
+              "defines": [],
               "output": "${dist_dir_release}\\bin\\deactivate.bat"
             }
           ],
